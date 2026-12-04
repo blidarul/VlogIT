@@ -19,6 +19,10 @@ input{
     border-width:0px;
     border:none;
     background: none;
+    color: white;
+}
+::placeholder{
+    color:white;
 }
 
 

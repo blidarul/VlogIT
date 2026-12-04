@@ -44,7 +44,7 @@ export default function SignUpPage(){
             <button
             onClick={()=>{
                 //handlesignUp(rememberName, rememberPhone)
-                console.log(rememberName, ">>>>", rememberPhone)
+                console.log(rememberName, ">>>>", rememberPhone, ">>>>", rememberMail, ">>>>", rememberPass, ">>>>", rememberConfPass)
             }}
             >
                 Sign Up
