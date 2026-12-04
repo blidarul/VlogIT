@@ -1,9 +1,14 @@
 @import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
 .signup-container {
   height: 70%;
-  width: 30%;
+  width: min(90%, 700px);
   background: rgba(43, 78, 214, 1);
   border-radius: 25px;
+  display:flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+
 }
 
 .title-wrapper {
@@ -18,11 +23,11 @@
   color: white;
 }
 
-.inputs-wrapper {
+.inputs-container {
   display: flex;
   flex-direction: column;
   justify-content: space-around;
-  height: 60%;
+  min-height: 60%;
   width: 75%;
   justify-self:center;
 }
@@ -35,6 +40,8 @@
 }
 
 button {
+  min-width: 350px;
+  min-height: 75px;
   width: 50%;
   height: 50%;
   border: none;
@@ -49,6 +56,40 @@ button {
   letter-spacing: 0%;
   text-align: center;
   vertical-align: middle;
-  margin-top: 50px;
   cursor: pointer;
+}
+
+@media(max-width: 768px)
+{
+  .signup-container{
+    height: auto;
+    min-height: 60vh;
+  }
+
+  .title-wrapper{
+    font-size: 24px;
+  }
+
+  button{
+    font-size: 24px;
+  }
+}
+
+@media(max-width: 480px)
+{
+  .signup-container{
+  height: auto;
+  min-height: 60vh;
+  }
+
+  .title-wrapper{
+    font-size: 24px;
+  }
+
+
+  button{
+    min-width: 200px;
+    min-height: 50px;
+    font-size: 24px;
+  }
 }

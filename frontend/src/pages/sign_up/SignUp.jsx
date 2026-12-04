@@ -33,7 +33,7 @@ export default function SignUpPage(){
         <div className="title-wrapper">
             <p>Pregatit sa devii influencer IT?</p>
         </div>
-        <div className="inputs-wrapper">
+        <div className="inputs-container">
             <InputSignUp text={'Full Name'} image={nameImage} setThing={setRememberName}/>
             <InputSignUp text={'Phone Number'} image={phoneImage} setThing={setRememberPhone}/>
             <InputSignUp text={'E-mail'} image={mailImage} setThing={setRememberMail}/>

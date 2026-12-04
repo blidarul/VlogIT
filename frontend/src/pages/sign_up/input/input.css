@@ -25,7 +25,12 @@ input{
     color:white;
 }
 
-
 img{
     align-self: center;
+}
+
+@media(max-width: 480px){
+    input{
+        width:auto;
+    }
 }
