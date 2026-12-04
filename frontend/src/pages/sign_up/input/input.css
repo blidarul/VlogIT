@@ -1,0 +1,27 @@
+.input-wrapper{
+    height: 50px;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    border-bottom: 2px solid white;
+    font-family: Montserrat;
+    font-weight: 500;
+    font-style: Medium;
+    font-size: 16px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    vertical-align: middle;
+}
+
+input{
+    height: 100%;
+    width: 80%;
+    border-width:0px;
+    border:none;
+    background: none;
+}
+
+
+img{
+    align-self: center;
+}

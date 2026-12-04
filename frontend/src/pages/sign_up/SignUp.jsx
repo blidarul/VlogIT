@@ -1,0 +1,55 @@
+import "./SignUp.css"
+import InputSignUp from "./input/input.jsx"
+import nameImage from "../../assets/person.png"
+import phoneImage from "../../assets/phone.png"
+import mailImage from "../../assets/mail.png"
+import passImage from "../../assets/lock.png"
+import { useState } from "react"
+
+export default function SignUpPage(){
+    const [rememberName, setRememberName] = useState()
+    const [rememberPhone, setRememberPhone] = useState()
+    const [rememberMail, setRememberMail] = useState()
+    const [rememberPass, setRememberPass] = useState()
+    const [rememberConfPass, setRememberConfPass] = useState()
+
+    // const server = 'http://localhost:6969'
+    // async function handlesignUp(nume, parola) {
+    //     const requestBody ={
+    //             name: nume,
+    //             parola: parola
+    //     }
+    //     const croiImiDaTigari = await fetch(server + '/user-post', {
+    //         method: 'POST',
+    //         headers:{'content-type': 'application/json'},
+    //         body: JSON.stringify(requestBody)
+    //     })
+
+    //     console.log(croiImiDaTigari);
+    // }
+
+    return(
+    <div className="signup-container">
+        <div className="title-wrapper">
+            <p>Pregatit sa devii influencer IT?</p>
+        </div>
+        <div className="inputs-wrapper">
+            <InputSignUp text={'Full Name'} image={nameImage} setThing={setRememberName}/>
+            <InputSignUp text={'Phone Number'} image={phoneImage} setThing={setRememberPhone}/>
+            <InputSignUp text={'E-mail'} image={mailImage} setThing={setRememberMail}/>
+            <InputSignUp text={'Password'} image={passImage} setThing={setRememberPass}/>
+            <InputSignUp text={'Confirm Password'} image={passImage} setThing={setRememberConfPass}/>
+        </div>
+        <div className="button-wrapper">
+            <button
+            onClick={()=>{
+                //handlesignUp(rememberName, rememberPhone)
+                console.log(rememberName, ">>>>", rememberPhone)
+            }}
+            >
+                Sign Up
+            </button>
+        </div>
+    </div>
+    )
+}
