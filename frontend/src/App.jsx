@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import './App.css'
 import SignUpPage from './pages/sign_up/SignUp'
-import logoIT from "./assets/logoIT.png"
+import logoIT from "./assets/navbar/logoIT.png"
 
 // function NavBar()
 // {
@@ -19,11 +19,11 @@ import logoIT from "./assets/logoIT.png"
 // }
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <div className='container'>
-      <SignUpPage />
+    <div>
+      <div className='container'>
+        <SignUpPage />
+      </div>
     </div>
   )
 }

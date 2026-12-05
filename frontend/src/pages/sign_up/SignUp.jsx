@@ -1,9 +1,9 @@
 import "./SignUp.css"
 import InputSignUp from "./input/input.jsx"
-import nameImage from "../../assets/person.png"
-import phoneImage from "../../assets/phone.png"
-import mailImage from "../../assets/mail.png"
-import passImage from "../../assets/lock.png"
+import nameImage from "../../assets/sign_up/person.png"
+import phoneImage from "../../assets/sign_up/phone.png"
+import mailImage from "../../assets/sign_up/mail.png"
+import passImage from "../../assets/sign_up/lock.png"
 import { useState } from "react"
 
 export default function SignUpPage(){
