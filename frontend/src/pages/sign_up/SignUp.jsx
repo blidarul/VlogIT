@@ -13,6 +13,24 @@ export default function SignUpPage(){
     const [rememberPass, setRememberPass] = useState()
     const [rememberConfPass, setRememberConfPass] = useState()
 
+    const server = 'http://localhost:1312'
+
+    async function handlesignUp(nume, parola, mail, telefon) {
+        const requestBody ={
+            name: nume,
+            parola: parola,
+            mail: mail,
+            nrTel: telefon
+        }
+        const variabilaJmechera = await fetch(server + "/user-post", {
+            method: 'POST',
+            headers:{'content-type': 'application/json'},
+            body: JSON.stringify(requestBody)
+        })
+
+        //console.log(variabilaJmechera.body);
+    }
+
     // const server = 'http://localhost:6969'
     // async function handlesignUp(nume, parola) {
     //     const requestBody ={
@@ -43,8 +61,8 @@ export default function SignUpPage(){
         <div className="button-wrapper">
             <button
             onClick={()=>{
-                //handlesignUp(rememberName, rememberPhone)
-                console.log(rememberName, ">>>>", rememberPhone, ">>>>", rememberMail, ">>>>", rememberPass, ">>>>", rememberConfPass)
+                handlesignUp(rememberName, rememberPass, rememberMail, rememberPhone)
+                //console.log(rememberName, ">>>>", rememberPhone, ">>>>", rememberMail, ">>>>", rememberPass, ">>>>", rememberConfPass)
             }}
             >
                 Sign Up
