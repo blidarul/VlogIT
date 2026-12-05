@@ -24,8 +24,6 @@ const userSchema = new mongoose.Schema({
 const userModel = new mongoose.model('users', userSchema);
 
 app.post("/user-post", async (req, res) =>{
-
-    console.log(req.body);
     const user = await userModel.create({
         name: req.body.name,
         parola: req.body.parola,
