@@ -27,24 +27,8 @@ export default function SignUpPage(){
             headers:{'content-type': 'application/json'},
             body: JSON.stringify(requestBody)
         })
-
-        //console.log(variabilaJmechera.body);
     }
 
-    // const server = 'http://localhost:6969'
-    // async function handlesignUp(nume, parola) {
-    //     const requestBody ={
-    //             name: nume,
-    //             parola: parola
-    //     }
-    //     const croiImiDaTigari = await fetch(server + '/user-post', {
-    //         method: 'POST',
-    //         headers:{'content-type': 'application/json'},
-    //         body: JSON.stringify(requestBody)
-    //     })
-
-    //     console.log(croiImiDaTigari);
-    // }
 
     return(
     <div className="signup-container">

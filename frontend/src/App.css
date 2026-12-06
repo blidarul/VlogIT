@@ -1,92 +1,70 @@
-/* .nav-bar-container{
-  height: 10vh;
-  color:white;
-  background-color: rgba(43, 78, 214, 1);
-  border-bottom-left-radius: 25px;
-  border-bottom-right-radius: 25px;
-  display:flex;
-  align-items: center;
+.main-page-container {
+	height: 100vh;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+
+	background-image:
+		url("./assets/background/img1.png"),
+		url("./assets/background/img2.png"),
+		url("./assets/background/img3.png"),
+		url("./assets/background/img4.png"), url("./assets/background/img5.png");
+
+	background-repeat: no-repeat;
+
+	background-position:
+		top min(10vh, 100px) left min(5vw, 200px),
+		top 30vh left 85vw,
+		bottom 0 left min(250px, 25%),
+		top 30vh center,
+		top 50vh center;
+
+	background-size:
+		min(25vw, 600px) auto,
+		min(25vw, 600px) auto,
+		min(25vw, 600px) auto,
+		auto 20vh,
+		auto 10vh;
 }
 
-.nav-logo-wrapper{
-  margin-left: 2%;
-  color: white;
-  display:flex;
-  align-items: center;
-  font-family: Montserrat;
-  font-weight: 700;
-  font-style: Bold;
-  font-size: 30px;
-  line-height: 100%;
-  letter-spacing: 0%;
-  gap: 15px;
-} */
-
-.main-page-container
-{
-  height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  background-image: 
-  url('./assets/background/img1.png'),
-  url('./assets/background/img2.png'),
-  url('./assets/background/img3.png'),
-  url('./assets/background/img4.png'),
-  url('./assets/background/img5.png');
-  
-  background-repeat: no-repeat;
-
-  background-position: 
-    top min(10vh, 100px) left min(5vw, 200px),
-    top 30vh left 85vw,
-    bottom 0 left min(250px, 25%),
-    top 30vh center,
-    top 50vh center;
-
-  background-size: 
-    min(25vw, 600px) auto,
-    min(25vw, 600px) auto,
-    min(25vw, 600px) auto,
-    auto 20vh,
-    auto 10vh
+.selfie-image {
+    width:95vw;
+    height:80vh;
+    margin-top:10vh;
 }
 
-@media(max-width:768px)
-{
-  .main-page-container{
-  background-position: 
-    top 10vh left 5vw,
-    top 30vh left 85vw,
-    bottom 0 left min(25%, 200px),
-    top 30vh center,
-    top 50vh center;
+@media (max-width: 768px) {
+	.main-page-container {
+		background-position:
+			top 10vh left 5vw,
+			top 30vh left 85vw,
+			bottom 0 left min(25%, 200px),
+			top 30vh center,
+			top 50vh center;
 
-  background-size: 
-    min(25vw,330px) auto,
-    min(25vw,330px) auto,
-    min(25vw,330px) auto,
-    auto 20vh,
-    auto 10vh
-  }
+		background-size:
+			min(25vw, 330px) auto,
+			min(25vw, 330px) auto,
+			min(25vw, 330px) auto,
+			auto 20vh,
+			auto 10vh;
+	}
 }
 
-@media(max-width:480px)
-{
-  .main-page-container{
-  background-position: 
-    top 10vh left 5vw,
-    top 30vh left 85vw,
-    bottom 0 right min(75vw, 250px),
-    top 30vh center,
-    top 50vh center;
+@media (max-width: 480px) {
+	.main-page-container {
+		background-position:
+			top 10vh left 5vw,
+			top 30vh left 85vw,
+			bottom 0 right min(75vw, 250px),
+			top 30vh center,
+			top 50vh center;
 
-  background-size: 
-    min(25vw,330px) auto,
-    min(25vw,330px) auto,
-    min(25vw,330px) auto,
-    auto 20vh,
-    auto 10vh;
-  }
+		background-size:
+			min(25vw, 330px) auto,
+			min(25vw, 330px) auto,
+			min(25vw, 330px) auto,
+			auto 20vh,
+			auto 10vh;
+	}
 }
