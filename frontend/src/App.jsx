@@ -2,6 +2,7 @@ import { useState } from 'react'
 import './App.css'
 import SignUpPage from './pages/sign_up/SignUp'
 import logoIT from "./assets/navbar/logoIT.png"
+import HomePageAddon from './pages/home/home'
 
 // function NavBar()
 // {
@@ -21,9 +22,9 @@ import logoIT from "./assets/navbar/logoIT.png"
 function App() {
   return (
     <div>
-      <div className='container'>
-        <SignUpPage />
+      <div className='main-page-container'>
       </div>
+      <HomePageAddon />
     </div>
   )
 }
