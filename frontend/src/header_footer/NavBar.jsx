@@ -11,6 +11,11 @@ export default function NavBar({ signedIn }) {
             </div>
             <div className="nav-links-container">
                 <NavLink className={({isActive}) => isActive ? "active-nav-link-wrapper" : "nav-link-wrapper"} to="/">Home</NavLink>
+                
+                {signedIn && (
+                    <NavLink className={({isActive}) => isActive ? "active-nav-link-wrapper" : "nav-link-wrapper"} to="/search">Search</NavLink>
+                )}
+                
                 {!signedIn && (
                         <NavLink className={({isActive}) => isActive ? "active-nav-link-wrapper" : "nav-link-wrapper"} to="/sign-up">Sign up</NavLink>
                 )}
