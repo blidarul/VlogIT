@@ -82,6 +82,16 @@ app.post("/login", async (req, res) => {
     return res.status(200).send()
 });
 
+app.post("/logout", (req, res, next) => {
+    req.session.destroy((error) => {
+        if (error) {
+            return next(error);
+        }
+        res.clearCookie("connect.sid");
+        return res.sendStatus(204);
+    });
+});
+
 app.get("/session", async (req, res) => {
     if (!req.session.userId) {
         return res.sendStatus(401)

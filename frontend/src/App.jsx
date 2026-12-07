@@ -10,13 +10,23 @@ import Footer from "./header_footer/Footer.jsx";
 import { BrowserRouter as Router, Routes, Route } from "react-router";
 import { useEffect } from "react";
 
-
+const server = 'http://localhost:1312'
 
 function App() {
     const [signedIn, setSignedIn] = useState(false)
 
+    async function handleSignOut() {
+    const response = await fetch(server + "/logout", {
+        method: "POST",
+        credentials: "include"
+    });
+
+    if (!response.ok) throw new Error("Sign-out failed");
+    setSignedIn(false);
+}
+
     useEffect(() => {
-        fetch("http://localhost:1312/session", {
+        fetch(server + "/session", {
             credentials: "include"
         }).then((response) => {
             if (response.ok) {
@@ -25,11 +35,11 @@ function App() {
                 setSignedIn(false)
             }
         })
-    },[])
+    }, [])
 
     return (
         <Router>
-            <NavBar signedIn={signedIn} />
+            <NavBar signedIn={signedIn} onSignOut={handleSignOut}/>
             <Footer />
             <Routes>
                 <Route path="/" element={<div>
