@@ -1,2 +1,8 @@
+FRONTEND
 pozitie footer home page
 imagini home page ecran jos
+rest pagini
+
+BACKEND
+verificare dublu POST
+rest pagini
