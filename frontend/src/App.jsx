@@ -28,7 +28,7 @@ function App() {
                 </div>} />
 
                 <Route path="/sign-in" element={<div className="main-page-container">
-                    <SignInPage />
+                    <SignInPage onLogin={() => setSignedIn(true)} />
                 </div>} />
 
                 <Route path="/search" element={<div className="main-page-container">

@@ -5,7 +5,7 @@ import mailImage from "../../assets/sign_up/mail.png"
 import InputSignUp from '../input/input'
 import { NavLink } from 'react-router'
 
-export default function SignInPage() {
+export default function SignInPage({ onLogin }) {
     const [rememberMail, setRememberMail] = useState('')
     const [rememberPass, setRememberPass] = useState('')
     const [errorMsg, setErrorMsg] = useState('')
@@ -13,7 +13,29 @@ export default function SignInPage() {
     const server = 'http://localhost:1312'
 
     async function handleSignIn(mail, parola) {
+        try {
+            const requestBody = {
+                mail: mail,
+                parola: parola
+            }
+            const serverResponse = await fetch(server + "/login", {
+                credentials: "include",
+                method: 'POST',
+                headers: { 'content-type': 'application/json' },
+                body: JSON.stringify(requestBody)
+            })
 
+            if (serverResponse.status == 401) {
+                setErrorMsg('Email sau parola gresita')
+            } else if (!serverResponse.ok) {
+                setErrorMsg('PROBLEMA SERVER!')
+            } else {
+                onLogin()
+            }
+        } catch (error) {
+            console.log("handleSigIn FAIL:", error)
+            setErrorMsg('SERVER DOWN!!!!!')
+        }
     }
 
     return (<div className="signin-container">

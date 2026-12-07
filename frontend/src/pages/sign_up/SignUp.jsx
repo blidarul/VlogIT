@@ -35,7 +35,7 @@ export default function SignUpPage() {
             } else if (!serverResponse.ok) {
                 setErrorMsg('PROBLEMA SERVER!')
             }
-        } catch(error) {
+        } catch (error) {
             console.log("handleSignup FAIL:", error)
             setErrorMsg('SERVER DOWN!!!!!')
         }
