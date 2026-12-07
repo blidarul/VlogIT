@@ -82,7 +82,13 @@ app.post("/login", async (req, res) => {
     return res.status(200).send()
 });
 
+app.get("/session", async (req, res) => {
+    if (!req.session.userId) {
+        return res.sendStatus(401)
+    }
 
+    return res.sendStatus(200);
+})
 
 app.listen(PORT, () => {
 	console.log("port good");

@@ -6,14 +6,29 @@ import HomePageAddon from "./pages/home/home.jsx";
 import selfieFrame from "./assets/background/img6.png";
 import NavBar from "./header_footer/NavBar.jsx";
 import Footer from "./header_footer/Footer.jsx";
-import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router";
+import { useEffect } from "react";
+
+
 
 function App() {
     const [signedIn, setSignedIn] = useState(false)
+
+    useEffect(() => {
+        fetch("http://localhost:1312/session", {
+            credentials: "include"
+        }).then((response) => {
+            if (response.ok) {
+                setSignedIn(true)
+            } else {
+                setSignedIn(false)
+            }
+        })
+    })
+
     return (
         <Router>
-            <NavBar signedIn={ signedIn }/>
+            <NavBar signedIn={signedIn} />
             <Footer />
             <Routes>
                 <Route path="/" element={<div>
@@ -32,19 +47,19 @@ function App() {
                 </div>} />
 
                 <Route path="/search" element={<div className="main-page-container">
-                    
+
                 </div>} />
 
                 <Route path="/profile" element={<div className="main-page-container">
-                    
+
                 </div>} />
 
                 <Route path="/post-vlog" element={<div className="main-page-container">
-                    
+
                 </div>} />
 
                 <Route path="/view-vlog" element={<div className="main-page-container">
-                    
+
                 </div>} />
             </Routes>
         </Router>
