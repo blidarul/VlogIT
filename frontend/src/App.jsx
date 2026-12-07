@@ -2,8 +2,9 @@ import { useState } from "react";
 import "./App.css";
 import SignUpPage from "./pages/sign_up/SignUp";
 import HomePageAddon from "./pages/home/home";
-import selfieFrame from "./assets/background/img6.png"
+import selfieFrame from "./assets/background/img6.png";
 import NavBar from "./NavBar";
+import Footer from "./Footer";
 import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router";
 
@@ -11,6 +12,7 @@ function App() {
     return (
         <Router>
             <NavBar />
+            <Footer />
             <Routes>
                 <Route path="/" element={<div>
                     <div className="main-page-container">
