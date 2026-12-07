@@ -30,7 +30,19 @@ function App() {
                     
                 </div>} />
 
+                <Route path="/search" element={<div className="main-page-container">
+                    
+                </div>} />
+
                 <Route path="/profile" element={<div className="main-page-container">
+                    
+                </div>} />
+
+                <Route path="/post-vlog" element={<div className="main-page-container">
+                    
+                </div>} />
+
+                <Route path="/view-vlog" element={<div className="main-page-container">
                     
                 </div>} />
             </Routes>

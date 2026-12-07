@@ -1,6 +1,6 @@
 FRONTEND
 pozitie footer home page
-imagini home page ecran jos
+imagini background
 rest pagini
 check for actual email and phone number
 
