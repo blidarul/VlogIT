@@ -1,0 +1,50 @@
+import { useState } from 'react'
+import './SignIn.css'
+import passImage from "../../assets/sign_up/lock.png"
+import mailImage from "../../assets/sign_up/mail.png"
+import InputSignUp from '../input/input'
+import { NavLink } from 'react-router'
+
+export default function SignInPage() {
+    const [rememberMail, setRememberMail] = useState('')
+    const [rememberPass, setRememberPass] = useState('')
+    const [errorMsg, setErrorMsg] = useState('')
+
+    const server = 'http://localhost:1312'
+
+    async function handleSignIn(mail, parola) {
+
+    }
+
+    return (<div className="signin-container">
+        <div className="signin-title-wrapper">
+            <p>Bine ai revenit, influencer IT!</p>
+        </div>
+        <div className="signin-inputs-container">
+            <InputSignUp text={'E-mail'} image={mailImage} setThing={setRememberMail} />
+            <InputSignUp text={'Password'} image={passImage} setThing={setRememberPass} />
+        </div>
+
+        {errorMsg !== '' && (
+            <div className="signin-error-msg-wrapper"> {errorMsg} </div>
+        )}
+
+        <div className="signin-button-wrapper">
+            <button
+                onClick={() => {
+                    setErrorMsg('')
+                    if (rememberMail == '' || rememberPass == '')
+                        setErrorMsg('Completeaza ambele campuri!')
+                    else {
+                        handleSignIn(rememberMail, rememberPass)
+                    }
+                }}
+            >
+                Log in
+            </button>
+        </div>
+        <div className="signin-bottom-message-wrapper">
+            No account? Press here to <NavLink to="/sign-up"> sign up.</NavLink>
+        </div>
+    </div>)
+}

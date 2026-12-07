@@ -1,7 +1,8 @@
 import { useState } from "react";
 import "./App.css";
-import SignUpPage from "./pages/sign_up/SignUp";
-import HomePageAddon from "./pages/home/home";
+import SignUpPage from "./pages/sign_up/SignUp.jsx";
+import SignInPage from "./pages/sign_in/SignIn.jsx";
+import HomePageAddon from "./pages/home/home.jsx";
 import selfieFrame from "./assets/background/img6.png";
 import NavBar from "./header_footer/NavBar.jsx";
 import Footer from "./header_footer/Footer.jsx";
@@ -27,7 +28,7 @@ function App() {
                 </div>} />
 
                 <Route path="/sign-in" element={<div className="main-page-container">
-                    
+                    <SignInPage />
                 </div>} />
 
                 <Route path="/search" element={<div className="main-page-container">
