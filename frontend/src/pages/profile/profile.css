@@ -1,0 +1,82 @@
+.profile-container {
+    margin-top: 20vh;
+    display: flex;
+	flex-direction: column;
+    min-width: 60vw;
+	width: auto;
+    height: auto;
+	background: rgba(43, 78, 214, 1);
+    border-radius: 25px;
+
+	font-family: Montserrat;
+	font-weight: 700;
+	font-style: Bold;
+	font-size: 36px;
+	line-height: 100%;
+	letter-spacing: 0%;
+	text-align: center;
+	vertical-align: middle;
+	color: white;
+}
+
+.personal-info-container {
+    display: flex;
+    border-bottom: 2px solid white;
+    padding: 20px;
+}
+
+.username-info-wrapper {
+    padding-left: 40px;
+    justify-self: left;
+}
+
+.subs-edit-container {
+    display:flex;
+    padding-left: 40px;
+    flex-direction: row;
+    gap: 40px;
+    align-content: center;
+    justify-content: left;
+}
+
+.personal-info-button {
+    width: min(250px, 50%);
+    height: min(50px, 25%);
+    justify-self: right;
+    align-self: center;
+    background-color: rgba(77, 77, 77, 1);
+}
+
+.profile-videos-container {
+    min-height: 50vh;
+    padding: 20px;
+}
+
+.title-buttons-container {
+    display:flex;
+    justify-content: space-between;
+    gap: 50px;
+    flex-direction:row;
+}
+
+.create-button-wrapper {
+    width: min(250px, 30%);
+    height: min(50px, 25%);
+    margin-left: 2%;
+    justify-self: left;
+    align-self: center;
+    background-color: rgba(77, 77, 77, 1);
+}
+
+.profile-vlogs-title-wrapper {
+    justify-self: center;
+}
+
+.filter-button-wrapper {
+    width: min(250px, 30%);
+    height: min(50px, 25%);
+    margin-right: 2%;
+    justify-self: right;
+    align-self: center;
+    background-color: rgba(77, 77, 77, 1);
+}

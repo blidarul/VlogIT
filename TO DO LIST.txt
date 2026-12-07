@@ -3,8 +3,7 @@ pozitie footer home page
 imagini background
 rest pagini
 check for actual email and phone number
-profile?
 
 BACKEND
 rest pagini
-profile?
+hash password
