@@ -1,5 +1,5 @@
 import "./SignUp.css"
-import InputSignUp from "./input/input.jsx"
+import InputSignUp from "../input/input.jsx"
 import nameImage from "../../assets/sign_up/person.png"
 import phoneImage from "../../assets/sign_up/phone.png"
 import mailImage from "../../assets/sign_up/mail.png"
