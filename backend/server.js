@@ -24,6 +24,13 @@ const userSchema = new mongoose.Schema({
 const userModel = new mongoose.model('users', userSchema);
 
 app.post("/user-post", async (req, res) =>{
+    try {
+    const foundUser = await userModel.findOne({ mail: req.body.mail })
+    if(foundUser)
+    {
+        return res.status(409).json()
+    }
+
     const user = await userModel.create({
         name: req.body.name,
         parola: req.body.parola,
@@ -31,7 +38,12 @@ app.post("/user-post", async (req, res) =>{
         nrTel: req.body.nrTel
     });
     
-    res.status(200).json(user);
+    res.status(201).json(user);
+    } catch(error)
+    {
+        return res.status(500).json();
+    }
+    
 })
 
 app.listen(PORT, () =>{

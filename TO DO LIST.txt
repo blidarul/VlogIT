@@ -2,7 +2,7 @@ FRONTEND
 pozitie footer home page
 imagini home page ecran jos
 rest pagini
+check for actual email and phone number
 
 BACKEND
-verificare dublu POST
 rest pagini

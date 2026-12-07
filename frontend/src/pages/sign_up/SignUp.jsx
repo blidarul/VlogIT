@@ -16,20 +16,29 @@ export default function SignUpPage() {
 
     const server = 'http://localhost:1312'
 
-    let error_msg
-
     async function handlesignUp(nume, parola, mail, telefon) {
-        const requestBody = {
-            name: nume,
-            parola: parola,
-            mail: mail,
-            nrTel: telefon
+        try {
+            const requestBody = {
+                name: nume,
+                parola: parola,
+                mail: mail,
+                nrTel: telefon
+            }
+            const serverResponse = await fetch(server + "/user-post", {
+                method: 'POST',
+                headers: { 'content-type': 'application/json' },
+                body: JSON.stringify(requestBody)
+            })
+
+            if (serverResponse.status == 409) {
+                setErrorMsg('User cu acelasi email deja in baza de date!')
+            } else if (!serverResponse.ok) {
+                setErrorMsg('PROBLEMA SERVER!')
+            }
+        } catch(error) {
+            console.log("handleSignup FAIL:", error)
+            setErrorMsg('SERVER DOWN!!!!!')
         }
-        const variabilaJmechera = await fetch(server + "/user-post", {
-            method: 'POST',
-            headers: { 'content-type': 'application/json' },
-            body: JSON.stringify(requestBody)
-        })
     }
 
 
@@ -53,16 +62,16 @@ export default function SignUpPage() {
             <div className="button-wrapper">
                 <button
                     onClick={() => {
+                        setErrorMsg('')
                         if (rememberMail == '' || rememberName == '' || rememberPass == '' || rememberConfPass == '' || rememberPhone == '')
                             setErrorMsg('Completeaza toate campurile!')
                         else
                             if (rememberPass !== rememberConfPass)
                                 setErrorMsg('Parola trebuie sa fie aceeasi!')
-                            else
-                            {
+                            else {
                                 handlesignUp(rememberName, rememberPass, rememberMail, rememberPhone)
                             }
-                        console.log(rememberName, ">>>>", rememberPhone, ">>>>", rememberMail, ">>>>", rememberPass, ">>>>", rememberConfPass)
+                        //console.log(rememberName, ">>>>", rememberPhone, ">>>>", rememberMail, ">>>>", rememberPass, ">>>>", rememberConfPass)
                     }}
                 >
                     Sign Up
