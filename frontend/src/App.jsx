@@ -3,8 +3,8 @@ import "./App.css";
 import SignUpPage from "./pages/sign_up/SignUp";
 import HomePageAddon from "./pages/home/home";
 import selfieFrame from "./assets/background/img6.png";
-import NavBar from "./NavBar";
-import Footer from "./Footer";
+import NavBar from "./header_footer/NavBar.jsx";
+import Footer from "./header_footer/Footer.jsx";
 import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router";
 

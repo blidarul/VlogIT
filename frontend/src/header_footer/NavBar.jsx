@@ -1,5 +1,5 @@
 import "./NavBar.css";
-import logoIT from "./assets/navbar/logoIT.png";
+import logoIT from "../assets/navbar/logoIT.png";
 import { NavLink } from "react-router";
 
 export default function NavBar() {
