@@ -3,6 +3,7 @@ import "./App.css";
 import SignUpPage from "./pages/sign_up/SignUp.jsx";
 import SignInPage from "./pages/sign_in/SignIn.jsx";
 import HomePageAddon from "./pages/home/home.jsx";
+import ProfilePage from "./pages/profile/profile.jsx";
 import selfieFrame from "./assets/background/img6.png";
 import NavBar from "./header_footer/NavBar.jsx";
 import Footer from "./header_footer/Footer.jsx";
@@ -24,7 +25,7 @@ function App() {
                 setSignedIn(false)
             }
         })
-    })
+    },[])
 
     return (
         <Router>
@@ -51,7 +52,7 @@ function App() {
                 </div>} />
 
                 <Route path="/profile" element={<div className="main-page-container">
-
+                    <ProfilePage />
                 </div>} />
 
                 <Route path="/post-vlog" element={<div className="main-page-container">

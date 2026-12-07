@@ -90,6 +90,16 @@ app.get("/session", async (req, res) => {
     return res.sendStatus(200);
 })
 
+app.get("/me", async (req, res) => {
+    if (!req.session.user) {
+        return res.sendStatus(401);
+    }
+    const name = req.session.user.name;
+    const mail = req.session.user.mail;
+    const nrTel = req.session.user.nrTel;
+    return res.status(200).json({ name, mail, nrTel });
+});
+
 app.listen(PORT, () => {
 	console.log("port good");
 });
