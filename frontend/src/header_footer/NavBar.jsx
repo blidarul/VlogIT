@@ -2,7 +2,7 @@ import "./NavBar.css";
 import logoIT from "../assets/navbar/logoIT.png";
 import { NavLink } from "react-router";
 
-export default function NavBar() {
+export default function NavBar({ signedIn }) {
     return (
         <nav className="nav-bar-container">
             <div className="nav-logo-wrapper">
@@ -13,7 +13,9 @@ export default function NavBar() {
                 <NavLink className={({isActive}) => isActive ? "active-nav-link-wrapper" : "nav-link-wrapper"} to="/">Home</NavLink>
                 <NavLink className={({isActive}) => isActive ? "active-nav-link-wrapper" : "nav-link-wrapper"} to="/sign-up">Sign-up</NavLink>
                 <NavLink className={({isActive}) => isActive ? "active-nav-link-wrapper" : "nav-link-wrapper"} to="/sign-in">Sign-in</NavLink>
-                <NavLink className={({isActive}) => isActive ? "active-nav-link-wrapper" : "nav-link-wrapper"} to="/profile">Profile</NavLink>            
+                {signedIn && (
+                    <NavLink className={({isActive}) => isActive ? "active-nav-link-wrapper" : "nav-link-wrapper"} to="/profile">Profile</NavLink>            
+                )}
             </div>
         </nav>
     );

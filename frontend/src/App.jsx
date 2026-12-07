@@ -9,9 +9,10 @@ import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router";
 
 function App() {
+    const [signedIn, setSignedIn] = useState(false)
     return (
         <Router>
-            <NavBar />
+            <NavBar signedIn={ signedIn }/>
             <Footer />
             <Routes>
                 <Route path="/" element={<div>
@@ -23,6 +24,14 @@ function App() {
 
                 <Route path="/sign-up" element={<div className="main-page-container">
                     <SignUpPage />
+                </div>} />
+
+                <Route path="/sign-in" element={<div className="main-page-container">
+                    
+                </div>} />
+
+                <Route path="/profile" element={<div className="main-page-container">
+                    
                 </div>} />
             </Routes>
         </Router>
