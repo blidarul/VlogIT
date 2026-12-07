@@ -3,12 +3,15 @@ import './SignIn.css'
 import passImage from "../../assets/sign_up/lock.png"
 import mailImage from "../../assets/sign_up/mail.png"
 import InputSignUp from '../input/input'
-import { NavLink } from 'react-router'
+import { NavLink, useNavigate } from 'react-router'
 
 export default function SignInPage({ onLogin }) {
     const [rememberMail, setRememberMail] = useState('')
     const [rememberPass, setRememberPass] = useState('')
     const [errorMsg, setErrorMsg] = useState('')
+
+    const navigate = useNavigate()
+
 
     const server = 'http://localhost:1312'
 
@@ -31,6 +34,7 @@ export default function SignInPage({ onLogin }) {
                 setErrorMsg('PROBLEMA SERVER!')
             } else {
                 onLogin()
+                navigate("/")
             }
         } catch (error) {
             console.log("handleSigIn FAIL:", error)
